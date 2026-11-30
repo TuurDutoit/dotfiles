@@ -58,6 +58,10 @@
 - Use `contentFormat: "adf"` only when Markdown cannot express what you need: mentions, status lozenges, panels, or inline dates. Never invent a mention's account ID (`data-user-id`); look it up with `lookupJiraAccountId`, and fall back to plain text like `[@Name]` when it can't be resolved.
 - Never use Jira wiki markup (`*bold*`, `{code:java}`, `||col1||col2||`): the current Jira API and tools only accept Markdown or ADF, and wiki markup ends up stored as literal text.
 
+## CVE Exceptions
+
+- Ask for my explicit approval before you create or renew a CVE exception in the Engineering Portal (`engineering_portal_securityHub_create_exception`, `engineering_portal_securityHub_renew_exception`), even as a `New` draft. Show the full draft (CVE, service, package and version, and every answer) in that request; for a renewal, also say whether it expires an approved exception now. Reading and listing exceptions needs no approval.
+
 ## Confluence
 
 - Use the tools in the "internal Cloudflare MCP portal" to access Confluence.
