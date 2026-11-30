@@ -51,6 +51,7 @@
 
 ## Jira
 
+- Ask for my explicit approval before you create a Jira ticket, and show the full draft (project, type, summary, description, assignee) in that request. Reading and updating existing tickets needs no approval.
 - Default to project `LX` (Learner Experience) when creating Jira tickets, unless told otherwise.
 - Use the tools in the "internal Cloudflare MCP portal" to access Jira.
 - Format: use `contentFormat: "markdown"` (the tool default) for issue descriptions and comments. Jira bodies are prose, and Markdown covers headings, lists, code blocks, and tables that prose needs.
