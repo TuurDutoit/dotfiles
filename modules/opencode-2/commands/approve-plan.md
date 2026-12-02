@@ -1,5 +1,7 @@
 ---
-description: "Approve a finished plan and hand it off to a fresh build session in this worktree."
+description: Approve a finished plan and hand it off to a fresh build session in
+  this worktree.
+subagent: false
 ---
 
 You are approving an OpenChamber plan and handing it off for implementation.
@@ -10,8 +12,9 @@ Follow these steps in order.
 Call the `openchamber_knowledge` tool with `knowledge.list` (default
 directory: this session's). Resolve the plan in this order:
 
-1. `$ARGUMENTS`: a plan ID, or text that matches exactly one plan's title.
-2. The plan whose `session.sessionId` equals this session's ID
+1. Arguments passed below: a plan ID, or text that matches exactly one plan's title.
+2. The plan you were currently working on in this session
+3. The plan whose `session.sessionId` equals this session's ID
    (`$OPENCODE_SESSION_ID` in the shell).
 
 If no plan or more than one plan matches, ask Tuur. Read the file at the
@@ -19,6 +22,9 @@ plan's `path`. Unchecked steps (`- [ ]`) are the normal starting state, and
 a step marked optional does not block. Stop and tell Tuur which items block
 approval only when the plan has explicit open questions, placeholders such
 as `TBD`, or a required decision that is still pending.
+
+### Arguments
+$ARGUMENTS
 
 ## 2. Title the session
 
