@@ -5,6 +5,7 @@ tap 'Schniz/tap'
 tap 'kong/deck'
 tap 'mobile-dev-inc/tap'
 tap 'circleci-public/circleci'
+tap 'atlassian/homebrew-acli'
 
 # brew 'awscli'
 brew 'coreutils'
@@ -81,3 +82,5 @@ brew "rust"
 cask "todoist-app"
 # Git extension for versioning large files
 brew "git-lfs"
+# Atlassian CLI
+brew "acli"
