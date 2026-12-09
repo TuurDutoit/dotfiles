@@ -20,13 +20,6 @@
         "--no-usage-statistics"
       ]
     },
-    "one-password": {
-      "type": "local",
-      "command": [
-        "1password-mcp"
-      ],
-      "enabled": true
-    },
     "incident-io": {
       "enabled": false
     },
@@ -90,7 +83,8 @@
     "external_directory": {
       "/Users/tuur/Documents/Obsidian/DataCamp/Agents/**": "allow",
       "/tmp/**": "allow",
-      "/Users/tuur/Projects/**": "allow"
+      "/Users/tuur/Projects/**": "allow",
+      "/Users/tuur/qa-users.*.env": "allow"
     }
   },
   "plugin": [

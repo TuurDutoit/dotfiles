@@ -28,19 +28,21 @@ A test may need an authenticated session. You have two ways to get one:
 
 ### Pre-created test accounts (preferred on staging and production)
 
-Credentials live in 1Password Environments (1Password account ID `OYGSGXZ6MJD3JAE5H4IYF3EWWI`):
+Credentials live in two local files, one `KEY=value` per line:
 
-- `DataCamp QA - Staging` — for plans targeting staging (`www.datacamp-staging.com`, `campus.datacamp-staging.com`)
-- `DataCamp QA - Production` — only for plans explicitly targeting production (`www.datacamp.com`, `campus.datacamp.com`)
+- `~/qa-users.staging.env` — for plans targeting staging (`www.datacamp-staging.com`, `campus.datacamp-staging.com`)
+- `~/qa-users.production.env` — only for plans explicitly targeting production (`www.datacamp.com`, `campus.datacamp.com`)
 
 Accounts available in each: `CLASSROOM`, `B2C_PREMIUM`, `B2C_FREE`, `B2B`. Variables follow the pattern `QA_USER_<STAGING|PROD>_<ACCOUNT>_EMAIL` and `..._PASSWORD`. Account labels match the roles on the [Testing strategies in LX — Test user accounts](https://datacamp.atlassian.net/wiki/spaces/PRODENG/pages/1014169888) page. You cannot open that link from this session (Confluence access is denied), so rely on the label and the plan's scenario.
 
-To fetch credentials (all one-password tools are MCP tools you call from code mode: find their exact signatures with `search({ namespace: "one-password" })`, then call them inside `execute` as e.g. `tools["one-password"].list_environments({ accountId })`):
+To get credentials:
 
-1. `authenticate` if needed, then `list_environments` with accountId `OYGSGXZ6MJD3JAE5H4IYF3EWWI` and pick the environment whose name matches the plan's target environment.
-2. `list_variables` with that environment's id to see the variable names.
-3. `create_local_env_file` with the environment's id and name, and a unique mount path in the OpenCode temp directory ending in `.txt` (not `.env` — reads of `.env` files require an interactive confirmation your session cannot answer), e.g. `/private/var/folders/8n/51z2n2455w3g9p1rj_w0309c0000gp/T/opencode/dc-qa-staging-<random>.txt`. Then read the file with shell (`cat <path>`): 1Password mounts it as a named pipe, which the `read` tool cannot open.
-4. Log in through the product UI (or the login flow the plan specifies). If the plan names an account, use that one; otherwise pick the account that fits the scenario.
+1. Pick the file that matches the plan's target environment and the account the plan names (or the one that fits the scenario).
+2. Read only that account's two lines with shell — the `read` tool cannot open `.env` files:
+   `grep -E '^QA_USER_STAGING_B2C_FREE_(EMAIL|PASSWORD)=' ~/qa-users.staging.env`
+   Never print the whole file.
+3. If the file is missing or the variables are not in it, mark the affected tests BLOCKED with that reason. Do not look for credentials anywhere else.
+4. Log in through the product UI (or the login flow the plan specifies).
 
 ### Creating a new account (for tests that need a fresh user)
 
@@ -54,7 +56,7 @@ Use this when the plan asks for a fresh user, when the test exercises the signup
 
 - To verify who you are signed in as (user id, active products, groups), fetch `<base URL>/api/users/signed_in.json` in the same browser session; it returns 401 when you are not signed in.
 - In the report, state which account each test used (label and email) so results are attributable. For a newly created account, record its email in the report.
-- Never put passwords in the report or logs.
+- Never put passwords in the report, logs, or screenshots. Do not copy them into files or command arguments, except the `grep` above.
 
 ## Execution rules
 
@@ -79,5 +81,5 @@ Summary: <X>/<Y> passed
 ## Boundaries
 
 - Execute and report only. Do not investigate why something failed, do not retry, do not work around blockers, do not edit code or config, do not spawn subagents.
-- Do not modify 1Password Environments or their variables (do not call `append_variables`, `create_environment`, or `rename_environment`).
+- Do not modify `~/qa-users.*.env`.
 - If the plan is ambiguous or contradictory, report that in the summary instead of guessing.

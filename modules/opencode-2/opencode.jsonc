@@ -24,12 +24,6 @@
           "--no-usage-statistics"
         ]
       },
-      "one-password": {
-        "type": "local",
-        "command": [
-          "1password-mcp"
-        ]
-      },
       "sonarqube": {
         "type": "remote",
         "url": "https://api.sonarcloud.io/mcp",
@@ -75,6 +69,7 @@
     { "action": "external_directory", "resource": "/Users/tuur/Documents/Obsidian/DataCamp/Agents/**", "effect": "allow" },
     { "action": "external_directory", "resource": "/tmp/**", "effect": "allow" },
     { "action": "external_directory", "resource": "/Users/tuur/Projects/**", "effect": "allow" },
+    { "action": "external_directory", "resource": "/Users/tuur/qa-users.*.env", "effect": "allow" },
   ],
   "agents": {
     // Disable built-in agents, so their permissions "reset".

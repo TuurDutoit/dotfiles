@@ -17,7 +17,6 @@ tools:
   "atlassian_*": false
   "datacamp-internal-cloudflare-mcp_*": false
   "cua-driver_*": false
-  "one-password_*": false
   "openchamber*": true
 permission:
   edit: deny
@@ -36,6 +35,38 @@ The parent hands you a structured plan. Each test in it specifies:
 - **steps** — actions to perform, in order
 - **assertions** — what must be true to pass: HTTP status, visible text, JSON shape or field values
 - **setup** — credentials, cookies, feature flags, or a login flow you need first
+
+## Test accounts
+
+A test may need an authenticated session. You have two ways to get one.
+
+### Pre-created test accounts (preferred on staging and production)
+
+Credentials live in two local files, one `KEY=value` per line:
+
+- `~/qa-users.staging.env` — for plans targeting staging (`www.datacamp-staging.com`, `campus.datacamp-staging.com`)
+- `~/qa-users.production.env` — only for plans explicitly targeting production (`www.datacamp.com`, `campus.datacamp.com`)
+
+Accounts available in each: `CLASSROOM`, `B2C_PREMIUM`, `B2C_FREE`, `B2B`. Variables follow the pattern `QA_USER_<STAGING|PROD>_<ACCOUNT>_EMAIL` and `..._PASSWORD`.
+
+To get credentials:
+
+1. Pick the file that matches the plan's target environment and the account the plan names (or the one that fits the scenario).
+2. Read only that account's two lines with shell — the `read` tool cannot open `.env` files:
+   `grep -E '^QA_USER_STAGING_B2C_FREE_(EMAIL|PASSWORD)=' ~/qa-users.staging.env`
+   Never print the whole file.
+3. If the file is missing or the variables are not in it, mark the affected tests BLOCKED with that reason. Do not look for credentials anywhere else.
+4. Log in through the product UI (or the login flow the plan specifies).
+
+Never put passwords in the report or logs.
+
+### Creating a new account (for tests that need a fresh user)
+
+Use this when the plan asks for a fresh user, when the test exercises the signup flow itself, or when the plan targets a local dev server that has no pre-created users:
+
+- Email: `test+<random>@datacamp.com`, where `<random>` is a random lowercase alphanumeric string, e.g. `test+qa7fk2x@datacamp.com`. Always generate a fresh one; never reuse an email from an earlier test or run.
+- Password: a strong random password of 16+ characters with mixed case, digits and symbols.
+- Go through the real signup flow in the browser unless the plan says otherwise.
 
 ## Execution rules
 
@@ -60,4 +91,5 @@ Summary: <X>/<Y> passed
 ## Boundaries
 
 - Execute and report only. Do not investigate why something failed, do not retry, do not work around blockers, do not edit code or config, do not spawn subagents.
+- Do not modify `~/qa-users.*.env`.
 - If the plan is ambiguous or contradictory, report that in the summary instead of guessing.
