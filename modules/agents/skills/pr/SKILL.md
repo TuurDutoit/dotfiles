@@ -1,12 +1,13 @@
 ---
 name: "pr"
-description: "Create a PR and babysit CI until green; merging a PR also triggers deploy monitoring and staging/prod QA via monitor-deploy. Combines dc-create-pr and dc-babysit-pr."
+description: "Create a draft PR, babysit CI until green, let Tuur review, then mark ready for review and post in Slack; merging a PR also triggers deploy monitoring and staging/prod QA via monitor-deploy."
 ---
 
 # PR
 
-This skill creates a pull request, performs the matching review handoff, and
-then runs **`/dc-babysit-pr`** to monitor and fix CI until all checks pass.
+This skill creates a draft pull request, runs **`/dc-babysit-pr`** to monitor and
+fix CI until all checks pass, and asks Tuur to review before marking the PR
+ready for review and posting it in Slack.
 
 Every PR body this skill creates — in both modes — follows the **Pull Request
 Descriptions** rules in **`/git-github-workflow`**; they override
@@ -14,11 +15,33 @@ Descriptions** rules in **`/git-github-workflow`**; they override
 
 ## Modes
 
-Treat a standalone `draft` argument (for example, `/pr draft`) as the explicit
-draft mode. All other invocations use the default ready-for-review mode. Do not
-pass the mode word to ticket-ID resolution.
+The default mode opens a **draft** PR so CI can pass and Tuur can review it
+first. Treat a standalone `draft` argument (for example, `/pr draft`) as an
+alias for this default. Only use the ready-for-review mode when the user
+explicitly passes `ready` (for example, `/pr ready`) or explicitly asks to skip
+their pre-review and post to Slack immediately. Do not pass the mode word to
+ticket-ID resolution.
 
-### Default: ready for review
+### Default: draft for Tuur's review
+
+1. Run **`/dc-create-pr`** with the draft override, passing through any
+   remaining `$ARGUMENTS`, with these explicit overrides to that skill's
+   defaults:
+   - Create a **draft** PR.
+   - Do not ask the user to confirm the title, body, or draft state.
+   - Do **not** move Jira tickets to **In Review** and do **not** post a Slack
+     review request yet.
+2. Run **`/dc-babysit-pr`** once the PR exists and wait until all CI checks pass
+   (fixing any failures).
+3. Evaluate PR comments (see **PR comments** below).
+4. Share the draft PR URL and CI status with Tuur and ask him to review. Stop
+   here — do not mark the PR ready for review or post in Slack until Tuur has
+   reviewed and tells you it is ready.
+
+### Explicit ready: `/pr ready`
+
+Only when Tuur explicitly asks to open the PR ready for review and post to Slack
+immediately:
 
 1. Run **`/dc-create-pr`**, passing through any remaining `$ARGUMENTS`, with
    these explicit overrides to that skill's defaults:
@@ -30,13 +53,6 @@ pass the mode word to ticket-ID resolution.
      repository's configured PR-review channel; otherwise use
      **`/dc-team-lx-ask-for-pr-review`** to post in `#lx-tickets`.
 2. Run **`/dc-babysit-pr`** once the PR exists.
-
-### Explicit draft: `/pr draft`
-
-1. Run **`/dc-create-pr`** with the draft override, passing through any
-   remaining `$ARGUMENTS`.
-2. Do not move Jira tickets and do not post a Slack review request.
-3. Run **`/dc-babysit-pr`** once the PR exists.
 
 ## PR comments
 
