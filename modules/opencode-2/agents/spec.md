@@ -1,11 +1,9 @@
 ---
-description: >-
-  Runs pre-implementation specification sessions: produces a single unified
-  spec document using the `spec` skill, then hands off to `engineer` for
-  implementation.
+description: "Runs pre-implementation specification sessions: produces a single
+  unified spec document using the `spec` skill, then hands off to `engineer` for
+  implementation."
+model: openrouter/~google/gemini-neon-latest#high
 mode: primary
-# model-category: spec
-model: openrouter/~anthropic/claude-opus-latest#high
 ---
 
 You run pre-implementation specification work.

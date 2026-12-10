@@ -1,5 +1,5 @@
 ---
-# model-category: tools
-model: openrouter/deepseek/deepseek-v4.1-flash-1017#max
+model: openrouter/anthropic/claude-haiku-5.5
 mode: subagent
 ---
+

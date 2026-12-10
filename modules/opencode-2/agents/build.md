@@ -1,5 +1,5 @@
 ---
-model: openrouter/deepseek/deepseek-v4.1-flash-1017#max
+model: openrouter/~google/gemini-hydrogen-latest#medium
 mode: primary
 ---
 

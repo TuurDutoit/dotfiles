@@ -2,8 +2,7 @@
 description: "Expert planner for larger, high-risk, or uncertain work: broad
   exploration and design, producing an actionable implementation and
   verification plan. Disallows all edit tools."
-# model-category: spec
-model: openrouter/~anthropic/claude-opus-latest#high
+model: openrouter/~google/gemini-neon-latest#high
 mode: all
 permissions:
   - action: edit
