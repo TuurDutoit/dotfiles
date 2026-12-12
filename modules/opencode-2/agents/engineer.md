@@ -5,7 +5,7 @@ description: "Use for substantive coding tasks: writing new code for features,
   configuration, or other non-code work. Describe the goal and leave the
   specific changes and code structure to the engineer. If a pre-made plan
   already exists (e.g. from the `plan` agent), pass it along."
-model: openrouter/openai/gpt-6.1-sol#medium
+model: openrouter/anthropic/claude-haiku-5.5
 mode: all
 permissions:
   - action: shell
