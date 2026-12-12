@@ -4,7 +4,7 @@ description: Code and spec reviewer agent. Performs a comprehensive,
   single-agent pass for small changes and parallel subagents for larger changes.
   Say "review <PR/branch/ref>" or "/review <args>" to it, optionally specifying
   dimensions or single/multi strategy.
-model: openrouter/~google/gemini-neon-latest#medium
+model: openrouter/openai/gpt-6.1-sol#high
 mode: all
 permissions:
   - action: skill

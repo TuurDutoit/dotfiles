@@ -6,7 +6,7 @@ description: 'Fast agent specialized for exploring codebases. Use this when you
   the desired thoroughness level: "quick" for basic searches, "medium" for
   moderate exploration, or "very thorough" for comprehensive analysis across
   multiple locations and naming conventions.'
-model: openrouter/anthropic/claude-haiku-5.5
+model: openrouter/anthropic/claude-haiku-5.5#medium
 mode: all
 ---
 

@@ -1,5 +1,5 @@
 ---
-model: openrouter/~google/gemini-hydrogen-latest
+model: openrouter/~google/gemini-hydrogen-latest#medium
 mode: primary
 ---
 
