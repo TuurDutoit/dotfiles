@@ -39,8 +39,9 @@
 
 ## Advice and judgment calls
 
-- Any decision or judgment call — approach, design, trade-offs, "which option" — goes to the `advisor` agent as a dispatched subagent, not to you alone. This applies to every agent that can dispatch subagents (including `build` and `engineer`); agents that cannot (`advisor`, `tester`, `review-dimension`) report the decision point back to their parent instead of making the call themselves.
-- When you consult the advisor, clearly explain the problem and list the alternatives you have evaluated, with trade-offs. The advisor makes the final call: treat its decision as the decision and act on it.
+- Only consult the `advisor` agent for important, high-level decisions that have a real impact on software architecture, API design, data models, rollouts, or major trade-offs. Do **not** dispatch `advisor` for small, local, or routine implementation choices — make those yourself.
+- For agents that cannot dispatch subagents (`advisor`, `tester`, `review-dimension`), report high-level decision points back to your parent instead of making the call yourself.
+- When you consult `advisor`, it has **no context** from your session and **will not go looking for it** in the codebase. Provide all relevant information in the prompt: the problem, constraints, relevant file contents/signatures/architecture facts, and the alternatives you evaluated with their trade-offs. The advisor makes the final call: treat its decision as the decision and act on it.
 
 ## Sessions and Subagents
 
