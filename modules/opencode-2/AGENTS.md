@@ -50,6 +50,11 @@
 - Run independent work concurrently: dispatch independent subagents in parallel — in the background when you will keep working while they run — and run long-running commands in the background instead of blocking the session.
 - When starting new sessions or subagents, always use the default model (omit or leave the model argument empty) unless explicitly told which model to use.
 
+## Questions
+
+- Never use the `question` tool or `openchamber_render` (`awaitAnswer` / `answerLater`) to ask the user questions or get decisions.
+- Use Orchestra question artifacts (`orchestra` MCP: `artifact_create` with a `question` fence, `artifact_commit`, and `artifact_submit` with `intent: "question"`) instead.
+
 ## Jira
 
 - Ask for my explicit approval before you create a Jira ticket, and show the full draft (project, type, summary, description, assignee) in that request. Reading and updating existing tickets needs no approval.

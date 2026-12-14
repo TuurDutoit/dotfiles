@@ -73,7 +73,7 @@ trade-offs, review summaries. When writing `spec.md`, follow
 ### 2. Part-by-Part Interview & Write (Iterative Loop)
 
 Work through each section of `spec.md` sequentially. For each part:
-1. **Interview**: Ask targeted questions (using the `question` tool or structured prompts) to uncover unknowns, probe assumptions, clarify ambiguities, and explore trade-offs.
+1. **Interview**: Ask targeted questions (using Orchestra question artifacts via `artifact_create` with `question` fences, `artifact_commit`, and `artifact_submit` with `intent: "question"`) to uncover unknowns, probe assumptions, clarify ambiguities, and explore trade-offs.
    - **Interview rules**:
      - Ask questions as needed (usually 2–4 questions per round), and ask follow-up questions across multiple rounds until everything is cleared up.
      - Always provide recommendations, candidate drafts, or concrete options for Tuur to react to rather than open-ended questions.
