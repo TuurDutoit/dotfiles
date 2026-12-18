@@ -1,6 +1,6 @@
 ---
 description: "Merges an approved PR, monitors the deploy through CircleCI and Concourse, runs staging and production QA via tester, and closes the Jira ticket."
-model: openrouter/~google/gemini-hydrogen-latest#medium
+model: openrouter/deepseek/deepseek-v4.1-flash-1214#high
 mode: primary
 ---
 

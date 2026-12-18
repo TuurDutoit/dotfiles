@@ -5,18 +5,9 @@ description: "Use for substantive coding tasks: writing new code for features,
   configuration, or other non-code work. Describe the goal and leave the
   specific changes and code structure to the engineer. If a pre-made plan
   already exists (e.g. from the `plan` agent), pass it along."
-model: openrouter/anthropic/claude-haiku-5.5#xhigh
+model: openrouter/deepseek/deepseek-v4.1-flash-1214#high
 mode: all
 permissions:
-  - action: shell
-    resource: git push *
-    effect: deny
-  - action: shell
-    resource: gh pr create *
-    effect: deny
-  - action: shell
-    resource: gh pr merge *
-    effect: deny
   - action: openchamber*web*
     resource: "*"
     effect: deny
